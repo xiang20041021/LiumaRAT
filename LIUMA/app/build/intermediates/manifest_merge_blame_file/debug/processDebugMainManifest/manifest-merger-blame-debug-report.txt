@@ -1,0 +1,1182 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.liuma.app"
+4    android:versionCode="12"
+5    android:versionName="3.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="29"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Core permissions -->
+12    <uses-permission android:name="android.permission.WAKE_LOCK" />
+12-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:6:5-68
+12-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:6:22-65
+13    <uses-permission android:name="android.permission.CAMERA" />
+13-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:7:5-65
+13-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:7:22-62
+14
+15    <uses-feature
+15-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:8:5-89
+16        android:name="android.hardware.camera.any"
+16-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:8:19-61
+17        android:required="false" />
+17-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:8:62-86
+18    <uses-feature
+18-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:9:5-85
+19        android:name="android.hardware.camera"
+19-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:9:19-57
+20        android:required="false" />
+20-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:9:58-82
+21    <uses-feature
+21-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:10:5-95
+22        android:name="android.hardware.camera.autofocus"
+22-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:10:19-67
+23        android:required="false" />
+23-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:10:68-92
+24
+25    <!-- Storage access for Android 10-12 (Android 13+ uses READ_MEDIA_* below) -->
+26    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+26-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:13:5-80
+26-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:13:22-77
+27    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+27-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:14:5-81
+27-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:14:22-78
+28
+29    <!-- Full file access (special permission) for Android 11+ -->
+30    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+30-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:17:5-82
+30-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:17:22-79
+31
+32    <!-- Media access (Android 13+) -->
+33    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+33-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:20:5-76
+33-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:20:22-73
+34    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+34-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:21:5-75
+34-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:21:22-72
+35    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+35-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:22:5-75
+35-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:22:22-72
+36
+37    <!-- Notifications -->
+38    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+38-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:25:5-77
+38-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:25:22-74
+39    <uses-permission android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" />
+39-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:26:5-93
+39-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:26:22-90
+40    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+40-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:27:5-85
+40-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:27:22-82
+41
+42    <!-- Internet and network -->
+43    <uses-permission android:name="android.permission.INTERNET" />
+43-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:30:5-67
+43-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:30:22-64
+44    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+44-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:31:5-79
+44-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:31:22-76
+45    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+45-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:32:5-76
+45-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:32:22-73
+46    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+46-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:33:5-76
+46-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:33:22-73
+47    <uses-permission android:name="android.permission.ACCESS_WIFI_MULTICAST" />
+47-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:34:5-80
+47-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:34:22-77
+48    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+48-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:35:5-79
+48-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:35:22-76
+49
+50    <!-- Telephony & SMS -->
+51    <uses-permission android:name="android.permission.READ_SMS" />
+51-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:38:5-67
+51-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:38:22-64
+52    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+52-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:39:5-70
+52-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:39:22-67
+53    <uses-permission android:name="android.permission.SEND_SMS" />
+53-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:40:5-67
+53-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:40:22-64
+54    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+54-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:41:5-70
+54-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:41:22-67
+55    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
+55-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:42:5-75
+55-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:42:22-72
+56    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+56-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:43:5-77
+56-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:43:22-74
+57
+58    <uses-feature
+58-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:44:5-88
+59        android:name="android.hardware.telephony"
+59-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:44:19-60
+60        android:required="false" />
+60-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:44:61-85
+61
+62    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+62-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:45:5-47:53
+62-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:46:9-61
+63
+64    <!-- Boot and background -->
+65    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+65-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:50:5-81
+65-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:50:22-78
+66    <uses-permission android:name="android.permission.RECEIVE_LOCKED_BOOT_COMPLETED" />
+66-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:51:5-88
+66-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:51:22-85
+67    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+67-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:52:5-77
+67-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:52:22-74
+68    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+68-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:53:5-89
+68-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:53:22-86
+69    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+69-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:54:5-86
+69-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:54:22-83
+70    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+70-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:55:5-84
+70-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:55:22-81
+71    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+71-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:56:5-88
+71-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:56:22-85
+72    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+72-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:57:5-94
+72-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:57:22-91
+73    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+73-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:58:5-87
+73-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:58:22-84
+74    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+74-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:59:5-79
+74-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:59:22-76
+75    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+75-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:60:5-74
+75-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:60:22-71
+76    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+76-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:61:5-95
+76-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:61:22-92
+77    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+77-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:62:5-83
+77-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:62:22-80
+78    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+78-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:63:5-73
+78-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:63:22-70
+79    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+79-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:64:5-80
+79-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:64:22-77
+80
+81    <!-- Phone and call logs -->
+82    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+82-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:67:5-75
+82-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:67:22-72
+83    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+83-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:68:5-72
+83-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:68:22-69
+84    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+84-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:69:5-77
+84-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:69:22-74
+85    <uses-permission android:name="android.permission.CALL_PHONE" />
+85-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:70:5-69
+85-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:70:22-66
+86    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
+86-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:71:5-81
+86-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:71:22-78
+87
+88    <!-- Audio & mic -->
+89    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+89-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:74:5-71
+89-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:74:22-68
+90    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT" />
+90-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:75:5-79
+90-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:75:22-76
+91    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+91-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:76:5-80
+91-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:76:22-77
+92
+93    <!-- Location -->
+94    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+94-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:79:5-81
+94-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:79:22-78
+95    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+95-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:80:5-79
+95-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:80:22-76
+96    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+96-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:81:5-85
+96-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:81:22-82
+97    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+97-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:82:5-80
+97-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:82:22-77
+98
+99    <!-- Contacts -->
+100    <uses-permission android:name="android.permission.READ_CONTACTS" />
+100-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:85:5-72
+100-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:85:22-69
+101    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+101-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:86:5-71
+101-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:86:22-68
+102
+103    <!-- System / Overlay / Special -->
+104    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+104-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:89:5-78
+104-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:89:22-75
+105    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />
+105-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:90:5-85
+105-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:90:22-82
+106    <uses-permission android:name="android.permission.BIND_DEVICE_ADMIN" />
+106-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:91:5-76
+106-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:91:22-73
+107    <uses-permission android:name="android.permission.INJECT_EVENTS" />
+107-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:92:5-72
+107-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:92:22-69
+108    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+108-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:93:5-78
+108-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:93:22-75
+109    <uses-permission android:name="android.permission.READ_LOGS" />
+109-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:94:5-68
+109-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:94:22-65
+110    <uses-permission android:name="android.permission.READ_CLIPBOARD" />
+110-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:95:5-73
+110-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:95:22-70
+111    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+111-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:96:5-75
+111-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:96:22-72
+112    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+112-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:97:5-84
+112-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:97:22-81
+113    <uses-permission android:name="android.permission.GET_TASKS" />
+113-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:98:5-68
+113-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:98:22-65
+114    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+114-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:99:5-76
+114-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:99:22-73
+115
+116    <permission
+116-->[androidx.core:core:1.16.0] /home/codespace/.gradle/caches/8.11.1/transforms/f690f91031a18b9e55c351d8d1fbb168/transformed/core-1.16.0/AndroidManifest.xml:22:5-24:47
+117        android:name="com.liuma.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+117-->[androidx.core:core:1.16.0] /home/codespace/.gradle/caches/8.11.1/transforms/f690f91031a18b9e55c351d8d1fbb168/transformed/core-1.16.0/AndroidManifest.xml:23:9-81
+118        android:protectionLevel="signature" />
+118-->[androidx.core:core:1.16.0] /home/codespace/.gradle/caches/8.11.1/transforms/f690f91031a18b9e55c351d8d1fbb168/transformed/core-1.16.0/AndroidManifest.xml:24:9-44
+119
+120    <uses-permission android:name="com.liuma.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+120-->[androidx.core:core:1.16.0] /home/codespace/.gradle/caches/8.11.1/transforms/f690f91031a18b9e55c351d8d1fbb168/transformed/core-1.16.0/AndroidManifest.xml:26:5-97
+120-->[androidx.core:core:1.16.0] /home/codespace/.gradle/caches/8.11.1/transforms/f690f91031a18b9e55c351d8d1fbb168/transformed/core-1.16.0/AndroidManifest.xml:26:22-94
+121
+122    <application
+122-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:101:5-400:19
+123        android:name="com.liuma.app.core.LiumaApp"
+123-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:102:9-38
+124        android:allowBackup="false"
+124-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:103:9-36
+125        android:allowClearUserData="false"
+125-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:104:9-43
+126        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+126-->[androidx.core:core:1.16.0] /home/codespace/.gradle/caches/8.11.1/transforms/f690f91031a18b9e55c351d8d1fbb168/transformed/core-1.16.0/AndroidManifest.xml:28:18-86
+127        android:autoRevokePermissions="disallowed"
+127-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:115:9-51
+128        android:debuggable="true"
+129        android:extractNativeLibs="false"
+130        android:hardwareAccelerated="true"
+130-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:105:9-43
+131        android:icon="@mipmap/ic_launcher"
+131-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:108:9-43
+132        android:label="@string/app_name"
+132-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:109:9-41
+133        android:largeHeap="true"
+133-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:106:9-33
+134        android:networkSecurityConfig="@xml/network_security_config"
+134-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:112:9-69
+135        android:persistent="true"
+135-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:113:9-34
+136        android:requestLegacyExternalStorage="true"
+136-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:114:9-52
+137        android:supportsRtl="true"
+137-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:110:9-35
+138        android:theme="@style/AppTheme"
+138-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:111:9-40
+139        android:usesCleartextTraffic="true" >
+139-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:107:9-44
+140        <activity
+140-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:117:9-125:20
+141            android:name="com.liuma.app.ui.MainActivity"
+141-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:118:13-44
+142            android:excludeFromRecents="true"
+142-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:121:13-46
+143            android:exported="true"
+143-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:120:13-36
+144            android:launchMode="singleInstance"
+144-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:119:13-48
+145            android:noHistory="true"
+145-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:122:13-37
+146            android:showWhenLocked="true"
+146-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:123:13-42
+147            android:turnScreenOn="true" >
+147-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:124:13-40
+148        </activity> <!-- Launcher alias - can be enabled/disabled to hide/show app icon -->
+149        <activity-alias
+149-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:128:9-137:26
+150            android:name="com.liuma.app.ui.MainActivityAlias"
+150-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:129:13-49
+151            android:enabled="true"
+151-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:131:13-35
+152            android:exported="true"
+152-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:132:13-36
+153            android:targetActivity="com.liuma.app.ui.MainActivity" >
+153-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:130:13-54
+154            <intent-filter>
+154-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:133:13-136:29
+155                <action android:name="android.intent.action.MAIN" />
+155-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:134:17-69
+155-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:134:25-66
+156
+157                <category android:name="android.intent.category.LAUNCHER" />
+157-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:135:17-77
+157-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:135:27-74
+158            </intent-filter>
+159        </activity-alias>
+160
+161        <!-- Hidden transparent activity for overlay/auto-unlock -->
+162        <activity
+162-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:140:9-151:20
+163            android:name="com.liuma.app.core.HiddenActivity"
+163-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:141:13-48
+164            android:excludeFromRecents="true"
+164-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:142:13-46
+165            android:exported="false"
+165-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:143:13-37
+166            android:launchMode="singleInstance"
+166-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:144:13-48
+167            android:noHistory="true"
+167-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:145:13-37
+168            android:showWhenLocked="true"
+168-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:146:13-42
+169            android:stateNotNeeded="true"
+169-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:147:13-42
+170            android:taskAffinity=""
+170-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:148:13-36
+171            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+171-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:149:13-72
+172            android:turnScreenOn="true" >
+172-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:150:13-40
+173        </activity>
+174
+175        <service
+175-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:153:9-165:19
+176            android:name="com.liuma.app.service.MainService"
+176-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:154:13-48
+177            android:directBootAware="true"
+177-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:157:13-43
+178            android:enabled="true"
+178-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:155:13-35
+179            android:exported="false"
+179-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:156:13-37
+180            android:foregroundServiceType="specialUse|location|camera|microphone|mediaProjection|dataSync" >
+180-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:158:13-107
+181
+182            <!--
+183                 Intent-filter removed: MainService is android:exported="false", so
+184                 manifest-declared intent-filters are dead code. The service is started
+185                 explicitly by BootReceiver, WatchdogReceiver, and ConnectivityReceiver.
+186            -->
+187            <property
+187-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:162:13-164:93
+188                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+188-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:163:17-76
+189                android:value="Persistent socket connection for remote device management" />
+189-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:164:17-90
+190        </service>
+191
+192        <!-- Kotlin GPS Tracking Service (find-my-phone integration) -->
+193        <service
+193-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:168:9-175:44
+194            android:name="com.liuma.app.features.gps.LocationService"
+194-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:169:13-57
+195            android:description="@string/service_gps_desc"
+195-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:170:13-59
+196            android:directBootAware="true"
+196-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:171:13-43
+197            android:enabled="true"
+197-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:172:13-35
+198            android:exported="false"
+198-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:173:13-37
+199            android:foregroundServiceType="location"
+199-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:174:13-53
+200            android:stopWithTask="false" />
+200-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:175:13-41
+201        <service
+201-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:177:9-180:40
+202            android:name="com.liuma.app.features.screen.ScreenCaptureService"
+202-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:178:13-65
+203            android:exported="false"
+203-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:180:13-37
+204            android:foregroundServiceType="mediaProjection" />
+204-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:179:13-60
+205
+206        <activity
+206-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:182:9-186:40
+207            android:name="com.liuma.app.features.screen.ConnectionRequestActivity"
+207-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:183:13-70
+208            android:excludeFromRecents="true"
+208-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:185:13-46
+209            android:exported="false"
+209-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:186:13-37
+210            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+210-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:184:13-72
+211
+212        <service
+212-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:188:9-195:19
+213            android:name="com.liuma.app.features.hvnc.HvncService"
+213-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:189:13-54
+214            android:exported="false"
+214-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:191:13-37
+215            android:foregroundServiceType="specialUse" >
+215-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:190:13-55
+216            <property
+216-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:162:13-164:93
+217                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+217-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:163:17-76
+218                android:value="Hidden virtual display management for remote administration" />
+218-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:164:17-90
+219        </service>
+220        <service
+220-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:197:9-204:19
+221            android:name="com.liuma.app.features.proxy.ProxyService"
+221-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:198:13-56
+222            android:exported="false"
+222-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:200:13-37
+223            android:foregroundServiceType="specialUse" >
+223-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:199:13-55
+224            <property
+224-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:162:13-164:93
+225                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+225-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:163:17-76
+226                android:value="Network proxy tunneling for remote administration" />
+226-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:164:17-90
+227        </service>
+228        <service
+228-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:206:9-213:19
+229            android:name="com.liuma.app.features.shell.ShellService"
+229-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:207:13-56
+230            android:exported="false"
+230-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:209:13-37
+231            android:foregroundServiceType="specialUse" >
+231-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:208:13-55
+232            <property
+232-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:162:13-164:93
+233                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+233-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:163:17-76
+234                android:value="Remote shell execution for remote administration" />
+234-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:164:17-90
+235        </service>
+236        <service
+236-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:215:9-225:19
+237            android:name="com.liuma.app.features.screen.RemoteControlService"
+237-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:216:13-65
+238            android:exported="true"
+238-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:218:13-36
+239            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+239-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:217:13-79
+240            <intent-filter>
+240-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:219:13-221:29
+241                <action android:name="android.accessibilityservice.AccessibilityService" />
+241-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:17-92
+241-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:25-89
+242            </intent-filter>
+243
+244            <meta-data
+244-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:222:13-224:72
+245                android:name="android.accessibilityservice"
+245-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:223:17-60
+246                android:resource="@xml/accessibility_service_config" />
+246-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:224:17-69
+247        </service>
+248
+249        <!-- Keylogger Accessibility Service -->
+250        <service
+250-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:228:9-239:19
+251            android:name="com.liuma.app.features.keylogger.KeyloggerService"
+251-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:229:13-64
+252            android:exported="true"
+252-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:232:13-36
+253            android:label="@string/app_name"
+253-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:230:13-45
+254            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+254-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:231:13-79
+255            <intent-filter>
+255-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:219:13-221:29
+256                <action android:name="android.accessibilityservice.AccessibilityService" />
+256-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:17-92
+256-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:25-89
+257            </intent-filter>
+258
+259            <meta-data
+259-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:222:13-224:72
+260                android:name="android.accessibilityservice"
+260-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:223:17-60
+261                android:resource="@xml/accessibility_keylogger_config" />
+261-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:224:17-69
+262        </service>
+263
+264        <!-- Auto Unlock Accessibility Service -->
+265        <service
+265-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:242:9-254:19
+266            android:name="com.liuma.app.features.unlock.AutoUnlockService"
+266-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:243:13-62
+267            android:directBootAware="true"
+267-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:246:13-43
+268            android:exported="true"
+268-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:247:13-36
+269            android:label="@string/app_name"
+269-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:244:13-45
+270            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+270-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:245:13-79
+271            <intent-filter>
+271-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:219:13-221:29
+272                <action android:name="android.accessibilityservice.AccessibilityService" />
+272-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:17-92
+272-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:25-89
+273            </intent-filter>
+274
+275            <meta-data
+275-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:222:13-224:72
+276                android:name="android.accessibilityservice"
+276-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:223:17-60
+277                android:resource="@xml/accessibility_auto_unlock_config" />
+277-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:224:17-69
+278        </service>
+279
+280        <!-- Overlay Relay Accessibility Service -->
+281        <service
+281-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:257:9-269:19
+282            android:name="com.liuma.app.features.relay.OverlayRelayService"
+282-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:258:13-63
+283            android:directBootAware="true"
+283-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:261:13-43
+284            android:exported="true"
+284-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:262:13-36
+285            android:label="@string/app_name"
+285-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:259:13-45
+286            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+286-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:260:13-79
+287            <intent-filter>
+287-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:219:13-221:29
+288                <action android:name="android.accessibilityservice.AccessibilityService" />
+288-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:17-92
+288-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:25-89
+289            </intent-filter>
+290
+291            <meta-data
+291-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:222:13-224:72
+292                android:name="android.accessibilityservice"
+292-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:223:17-60
+293                android:resource="@xml/accessibility_overlay_config" />
+293-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:224:17-69
+294        </service>
+295
+296        <!-- Passkey Interceptor Accessibility Service -->
+297        <service
+297-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:272:9-285:19
+298            android:name="com.liuma.app.features.passkey.PasskeyInterceptor"
+298-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:273:13-64
+299            android:directBootAware="true"
+299-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:276:13-43
+300            android:exported="true"
+300-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:277:13-36
+301            android:foregroundServiceType="dataSync"
+301-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:278:13-53
+302            android:label="@string/accessibility_service_label"
+302-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:274:13-64
+303            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
+303-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:275:13-79
+304            <intent-filter>
+304-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:219:13-221:29
+305                <action android:name="android.accessibilityservice.AccessibilityService" />
+305-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:17-92
+305-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:220:25-89
+306            </intent-filter>
+307
+308            <meta-data
+308-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:222:13-224:72
+309                android:name="android.accessibilityservice"
+309-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:223:17-60
+310                android:resource="@xml/accessibility_passkey_config" />
+310-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:224:17-69
+311        </service>
+312
+313        <receiver
+313-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:287:9-298:20
+314            android:name="com.liuma.app.receiver.BootReceiver"
+314-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:288:13-50
+315            android:directBootAware="true"
+315-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:290:13-43
+316            android:enabled="true"
+316-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:289:13-35
+317            android:exported="true" >
+317-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:291:13-36
+318            <intent-filter android:priority="999" >
+318-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:292:13-297:29
+318-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:292:28-50
+319                <action android:name="android.intent.action.BOOT_COMPLETED" />
+319-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:293:17-79
+319-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:293:25-76
+320                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+320-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:294:17-86
+320-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:294:25-83
+321                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+321-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:295:17-82
+321-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:295:25-79
+322                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+322-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:296:17-82
+322-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:296:25-79
+323            </intent-filter>
+324        </receiver>
+325        <receiver
+325-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:300:9-308:20
+326            android:name="com.liuma.app.receiver.WatchdogReceiver"
+326-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:301:13-54
+327            android:enabled="true"
+327-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:302:13-35
+328            android:exported="false" >
+328-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:303:13-37
+329            <intent-filter>
+329-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:304:13-307:29
+330                <action android:name="keepAlive" />
+330-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:305:17-52
+330-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:305:25-49
+331                <action android:name="respawnService" />
+331-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:306:17-57
+331-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:306:25-54
+332            </intent-filter>
+333        </receiver>
+334        <receiver
+334-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:310:9-320:20
+335            android:name="com.liuma.app.features.gps.BootReceiver"
+335-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:311:13-54
+336            android:directBootAware="true"
+336-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:312:13-43
+337            android:enabled="true"
+337-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:313:13-35
+338            android:exported="true" >
+338-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:314:13-36
+339            <intent-filter>
+339-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:315:13-319:29
+340                <action android:name="android.intent.action.BOOT_COMPLETED" />
+340-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:293:17-79
+340-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:293:25-76
+341                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+341-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:294:17-86
+341-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:294:25-83
+342                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+342-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:318:17-84
+342-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:318:25-81
+343            </intent-filter>
+344        </receiver>
+345        <receiver
+345-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:322:9-332:20
+346            android:name="com.liuma.app.receiver.ConnectivityReceiver"
+346-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:323:13-58
+347            android:directBootAware="true"
+347-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:324:13-43
+348            android:enabled="true"
+348-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:325:13-35
+349            android:exported="false" >
+349-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:326:13-37
+350            <intent-filter>
+350-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:327:13-331:29
+351                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+351-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:328:17-79
+351-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:328:25-76
+352                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
+352-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:329:17-78
+352-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:329:25-75
+353                <action android:name="android.net.wifi.STATE_CHANGE" />
+353-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:330:17-72
+353-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:330:25-69
+354            </intent-filter>
+355        </receiver>
+356
+357        <!--
+358             ScreenStateReceiver removed from manifest – SCREEN_ON/OFF/USER_PRESENT
+359             cannot be received by manifest-declared receivers since Android 7.0 (API 24).
+360             It is now registered dynamically in MainService.
+361        -->
+362
+363        <receiver
+363-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:338:9-346:20
+364            android:name="com.liuma.app.receiver.SmsReceiver"
+364-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:339:13-49
+365            android:enabled="true"
+365-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:340:13-35
+366            android:exported="true"
+366-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:341:13-36
+367            android:permission="android.permission.BROADCAST_SMS" >
+367-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:342:13-66
+368            <intent-filter android:priority="999" >
+368-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:343:13-345:29
+368-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:343:28-50
+369                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+369-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:344:17-82
+369-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:344:25-79
+370            </intent-filter>
+371        </receiver>
+372
+373        <!-- Receiver for custom connection notification buttons -->
+374        <receiver
+374-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:349:9-356:20
+375            android:name="com.liuma.app.receiver.ConnectionReceiver"
+375-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:350:13-56
+376            android:exported="false" >
+376-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:351:13-37
+377            <intent-filter>
+377-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:352:13-355:29
+378                <action android:name="com.liuma.app.ACCEPT_CONNECTION" />
+378-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:353:17-74
+378-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:353:25-71
+379                <action android:name="com.liuma.app.REJECT_CONNECTION" />
+379-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:354:17-74
+379-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:354:25-71
+380            </intent-filter>
+381        </receiver>
+382        <receiver
+382-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:358:9-372:20
+383            android:name="com.liuma.app.receiver.LiumaDeviceAdminReceiver"
+383-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:359:13-62
+384            android:description="@string/device_admin_desc"
+384-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:360:13-60
+385            android:directBootAware="true"
+385-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:361:13-43
+386            android:enabled="true"
+386-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:362:13-35
+387            android:exported="true"
+387-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:363:13-36
+388            android:permission="android.permission.BIND_DEVICE_ADMIN" >
+388-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:364:13-70
+389            <intent-filter>
+389-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:365:13-368:29
+390                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+390-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:366:17-82
+390-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:366:25-79
+391                <action android:name="android.app.action.ACTION_DEVICE_ADMIN_DISABLE_REQUESTED" />
+391-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:367:17-99
+391-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:367:25-96
+392            </intent-filter>
+393
+394            <meta-data
+394-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:369:13-371:65
+395                android:name="android.app.device_admin"
+395-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:370:17-56
+396                android:resource="@xml/device_admin_receiver" />
+396-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:371:17-62
+397        </receiver>
+398
+399        <service
+399-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:374:9-386:19
+400            android:name="com.liuma.app.features.notification.NotificationRelayService"
+400-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:375:13-75
+401            android:exported="true"
+401-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:379:13-36
+402            android:foregroundServiceType="specialUse"
+402-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:377:13-55
+403            android:label="@string/app_name"
+403-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:376:13-45
+404            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+404-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:378:13-87
+405            <intent-filter>
+405-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:380:13-382:29
+406                <action android:name="android.service.notification.NotificationListenerService" />
+406-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:381:17-99
+406-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:381:25-96
+407            </intent-filter>
+408
+409            <property
+409-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:162:13-164:93
+410                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+410-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:163:17-76
+411                android:value="Relay device notifications to remote management server" />
+411-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:164:17-90
+412        </service>
+413
+414        <provider
+415            android:name="androidx.core.content.FileProvider"
+415-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:389:13-62
+416            android:authorities="com.liuma.app.fileprovider"
+416-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:390:13-64
+417            android:directBootAware="true"
+417-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:391:13-43
+418            android:enabled="true"
+418-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:392:13-35
+419            android:exported="false"
+419-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:393:13-37
+420            android:grantUriPermissions="true" >
+420-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:394:13-47
+421            <meta-data
+421-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:395:13-397:54
+422                android:name="android.support.FILE_PROVIDER_PATHS"
+422-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:396:17-67
+423                android:resource="@xml/file_paths" />
+423-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:397:17-51
+424        </provider>
+425        <provider
+425-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:29:9-37:20
+426            android:name="androidx.startup.InitializationProvider"
+426-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:30:13-67
+427            android:authorities="com.liuma.app.androidx-startup"
+427-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:31:13-68
+428            android:exported="false" >
+428-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:32:13-37
+429            <meta-data
+429-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:34:13-36:52
+430                android:name="androidx.work.WorkManagerInitializer"
+430-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:35:17-68
+431                android:value="androidx.startup" />
+431-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:36:17-49
+432            <meta-data
+432-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/8.11.1/transforms/c7a2a5c85be3aeca1625be96883171ee/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+433                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+433-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/8.11.1/transforms/c7a2a5c85be3aeca1625be96883171ee/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+434                android:value="androidx.startup" />
+434-->[androidx.emoji2:emoji2:1.3.0] /home/codespace/.gradle/caches/8.11.1/transforms/c7a2a5c85be3aeca1625be96883171ee/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+435            <meta-data
+435-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/codespace/.gradle/caches/8.11.1/transforms/5a2a2a2a660aeb88bc585cff45de0ccc/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+436                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+436-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/codespace/.gradle/caches/8.11.1/transforms/5a2a2a2a660aeb88bc585cff45de0ccc/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+437                android:value="androidx.startup" />
+437-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/codespace/.gradle/caches/8.11.1/transforms/5a2a2a2a660aeb88bc585cff45de0ccc/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+438            <meta-data
+438-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+439                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+439-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+440                android:value="androidx.startup" />
+440-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+441        </provider>
+442
+443        <service
+443-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:39:9-45:35
+444            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+444-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:40:13-88
+445            android:directBootAware="false"
+445-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:41:13-44
+446            android:enabled="@bool/enable_system_alarm_service_default"
+446-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:42:13-72
+447            android:exported="false" />
+447-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:43:13-37
+448        <service
+448-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:46:9-52:35
+449            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+449-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:47:13-84
+450            android:directBootAware="false"
+450-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:48:13-44
+451            android:enabled="@bool/enable_system_job_service_default"
+451-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:49:13-70
+452            android:exported="true"
+452-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:50:13-36
+453            android:permission="android.permission.BIND_JOB_SERVICE" />
+453-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:51:13-69
+454        <service
+454-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:53:9-59:35
+455            android:name="androidx.work.impl.foreground.SystemForegroundService"
+455-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:54:13-81
+456            android:directBootAware="false"
+456-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:55:13-44
+457            android:enabled="@bool/enable_system_foreground_service_default"
+457-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:56:13-77
+458            android:exported="false" />
+458-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:57:13-37
+459
+460        <receiver
+460-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:61:9-66:35
+461            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+461-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:62:13-88
+462            android:directBootAware="false"
+462-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:63:13-44
+463            android:enabled="true"
+463-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:64:13-35
+464            android:exported="false" />
+464-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:65:13-37
+465        <receiver
+465-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:67:9-77:20
+466            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+466-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:68:13-106
+467            android:directBootAware="false"
+467-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:69:13-44
+468            android:enabled="false"
+468-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:70:13-36
+469            android:exported="false" >
+469-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:71:13-37
+470            <intent-filter>
+470-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:73:13-76:29
+471                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+471-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:74:17-87
+471-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:74:25-84
+472                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+472-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:75:17-90
+472-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:75:25-87
+473            </intent-filter>
+474        </receiver>
+475        <receiver
+475-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:78:9-88:20
+476            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+476-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:79:13-104
+477            android:directBootAware="false"
+477-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:80:13-44
+478            android:enabled="false"
+478-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:81:13-36
+479            android:exported="false" >
+479-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:82:13-37
+480            <intent-filter>
+480-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:84:13-87:29
+481                <action android:name="android.intent.action.BATTERY_OKAY" />
+481-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:85:17-77
+481-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:85:25-74
+482                <action android:name="android.intent.action.BATTERY_LOW" />
+482-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:86:17-76
+482-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:86:25-73
+483            </intent-filter>
+484        </receiver>
+485        <receiver
+485-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:89:9-99:20
+486            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+486-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:90:13-104
+487            android:directBootAware="false"
+487-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:91:13-44
+488            android:enabled="false"
+488-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:92:13-36
+489            android:exported="false" >
+489-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:93:13-37
+490            <intent-filter>
+490-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:95:13-98:29
+491                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+491-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:96:17-83
+491-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:96:25-80
+492                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+492-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:97:17-82
+492-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:97:25-79
+493            </intent-filter>
+494        </receiver>
+495        <receiver
+495-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:100:9-109:20
+496            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+496-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:101:13-103
+497            android:directBootAware="false"
+497-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:102:13-44
+498            android:enabled="false"
+498-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:103:13-36
+499            android:exported="false" >
+499-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:104:13-37
+500            <intent-filter>
+500-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:106:13-108:29
+501                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+501-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:328:17-79
+501-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:328:25-76
+502            </intent-filter>
+503        </receiver>
+504        <receiver
+504-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:110:9-121:20
+505            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+505-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:111:13-88
+506            android:directBootAware="false"
+506-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:112:13-44
+507            android:enabled="false"
+507-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:113:13-36
+508            android:exported="false" >
+508-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:114:13-37
+509            <intent-filter>
+509-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:116:13-120:29
+510                <action android:name="android.intent.action.BOOT_COMPLETED" />
+510-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:293:17-79
+510-->/workspaces/YATA/LIUMA/app/src/main/AndroidManifest.xml:293:25-76
+511                <action android:name="android.intent.action.TIME_SET" />
+511-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:118:17-73
+511-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:118:25-70
+512                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+512-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:119:17-81
+512-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:119:25-78
+513            </intent-filter>
+514        </receiver>
+515        <receiver
+515-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:122:9-131:20
+516            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+516-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:123:13-99
+517            android:directBootAware="false"
+517-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:124:13-44
+518            android:enabled="@bool/enable_system_alarm_service_default"
+518-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:125:13-72
+519            android:exported="false" >
+519-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:126:13-37
+520            <intent-filter>
+520-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:128:13-130:29
+521                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+521-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:129:17-98
+521-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:129:25-95
+522            </intent-filter>
+523        </receiver>
+524        <receiver
+524-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:132:9-142:20
+525            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+525-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:133:13-78
+526            android:directBootAware="false"
+526-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:134:13-44
+527            android:enabled="true"
+527-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:135:13-35
+528            android:exported="true"
+528-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:136:13-36
+529            android:permission="android.permission.DUMP" >
+529-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:137:13-57
+530            <intent-filter>
+530-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:139:13-141:29
+531                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+531-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:140:17-88
+531-->[androidx.work:work-runtime:2.10.0] /home/codespace/.gradle/caches/8.11.1/transforms/76793964196d071db8ac4fefd722f4c7/transformed/work-runtime-2.10.0/AndroidManifest.xml:140:25-85
+532            </intent-filter>
+533        </receiver>
+534
+535        <service
+535-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:24:9-33:19
+536            android:name="androidx.camera.core.impl.MetadataHolderService"
+536-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:25:13-75
+537            android:enabled="false"
+537-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:26:13-36
+538            android:exported="false" >
+538-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:27:13-37
+539            <meta-data
+539-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:30:13-32:89
+540                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+540-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:31:17-103
+541                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+541-->[androidx.camera:camera-camera2:1.4.2] /home/codespace/.gradle/caches/8.11.1/transforms/95d741cfde9a108dd9836fcb0dc147cd/transformed/camera-camera2-1.4.2/AndroidManifest.xml:32:17-86
+542        </service>
+543        <service
+543-->[androidx.room:room-runtime-android:2.8.4] /home/codespace/.gradle/caches/8.11.1/transforms/93a138e6ef07958d5924a2d557159c87/transformed/room-runtime/AndroidManifest.xml:24:9-28:63
+544            android:name="androidx.room.MultiInstanceInvalidationService"
+544-->[androidx.room:room-runtime-android:2.8.4] /home/codespace/.gradle/caches/8.11.1/transforms/93a138e6ef07958d5924a2d557159c87/transformed/room-runtime/AndroidManifest.xml:25:13-74
+545            android:directBootAware="true"
+545-->[androidx.room:room-runtime-android:2.8.4] /home/codespace/.gradle/caches/8.11.1/transforms/93a138e6ef07958d5924a2d557159c87/transformed/room-runtime/AndroidManifest.xml:26:13-43
+546            android:exported="false" />
+546-->[androidx.room:room-runtime-android:2.8.4] /home/codespace/.gradle/caches/8.11.1/transforms/93a138e6ef07958d5924a2d557159c87/transformed/room-runtime/AndroidManifest.xml:27:13-37
+547        <service
+547-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /home/codespace/.gradle/caches/8.11.1/transforms/7ba971fc42c09a787be6c460b7b12a2a/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:9:9-15:19
+548            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+548-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /home/codespace/.gradle/caches/8.11.1/transforms/7ba971fc42c09a787be6c460b7b12a2a/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:10:13-91
+549            android:directBootAware="true"
+549-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:17:13-43
+550            android:exported="false" >
+550-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /home/codespace/.gradle/caches/8.11.1/transforms/7ba971fc42c09a787be6c460b7b12a2a/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:11:13-37
+551            <meta-data
+551-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /home/codespace/.gradle/caches/8.11.1/transforms/7ba971fc42c09a787be6c460b7b12a2a/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:12:13-14:85
+552                android:name="com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar"
+552-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /home/codespace/.gradle/caches/8.11.1/transforms/7ba971fc42c09a787be6c460b7b12a2a/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:13:17-114
+553                android:value="com.google.firebase.components.ComponentRegistrar" />
+553-->[com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] /home/codespace/.gradle/caches/8.11.1/transforms/7ba971fc42c09a787be6c460b7b12a2a/transformed/play-services-mlkit-text-recognition-common-19.1.0/AndroidManifest.xml:14:17-82
+554            <meta-data
+554-->[com.google.mlkit:vision-common:17.3.0] /home/codespace/.gradle/caches/8.11.1/transforms/0f46a689beb5bb2fc88fc04479c9ffea/transformed/vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+555                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+555-->[com.google.mlkit:vision-common:17.3.0] /home/codespace/.gradle/caches/8.11.1/transforms/0f46a689beb5bb2fc88fc04479c9ffea/transformed/vision-common-17.3.0/AndroidManifest.xml:13:17-124
+556                android:value="com.google.firebase.components.ComponentRegistrar" />
+556-->[com.google.mlkit:vision-common:17.3.0] /home/codespace/.gradle/caches/8.11.1/transforms/0f46a689beb5bb2fc88fc04479c9ffea/transformed/vision-common-17.3.0/AndroidManifest.xml:14:17-82
+557            <meta-data
+557-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:20:13-22:85
+558                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+558-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:21:17-120
+559                android:value="com.google.firebase.components.ComponentRegistrar" />
+559-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:22:17-82
+560        </service>
+561
+562        <provider
+562-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:9:9-13:38
+563            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+563-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:10:13-78
+564            android:authorities="com.liuma.app.mlkitinitprovider"
+564-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:11:13-69
+565            android:exported="false"
+565-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:12:13-37
+566            android:initOrder="99" />
+566-->[com.google.mlkit:common:18.11.0] /home/codespace/.gradle/caches/8.11.1/transforms/5d237ef76983a18f97f173d2f87e1efd/transformed/common-18.11.0/AndroidManifest.xml:13:13-35
+567
+568        <activity
+568-->[com.google.android.gms:play-services-base:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/de72e91cd8fffeab5e74305256c1046b/transformed/play-services-base-18.9.0/AndroidManifest.xml:20:9-22:45
+569            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+569-->[com.google.android.gms:play-services-base:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/de72e91cd8fffeab5e74305256c1046b/transformed/play-services-base-18.9.0/AndroidManifest.xml:20:19-85
+570            android:exported="false"
+570-->[com.google.android.gms:play-services-base:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/de72e91cd8fffeab5e74305256c1046b/transformed/play-services-base-18.9.0/AndroidManifest.xml:22:19-43
+571            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+571-->[com.google.android.gms:play-services-base:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/de72e91cd8fffeab5e74305256c1046b/transformed/play-services-base-18.9.0/AndroidManifest.xml:21:19-78
+572
+573        <meta-data
+573-->[com.google.android.gms:play-services-basement:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/124ca27c99eb0c938b2751a9d986e8b0/transformed/play-services-basement-18.9.0/AndroidManifest.xml:21:9-23:69
+574            android:name="com.google.android.gms.version"
+574-->[com.google.android.gms:play-services-basement:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/124ca27c99eb0c938b2751a9d986e8b0/transformed/play-services-basement-18.9.0/AndroidManifest.xml:22:13-58
+575            android:value="@integer/google_play_services_version" />
+575-->[com.google.android.gms:play-services-basement:18.9.0] /home/codespace/.gradle/caches/8.11.1/transforms/124ca27c99eb0c938b2751a9d986e8b0/transformed/play-services-basement-18.9.0/AndroidManifest.xml:23:13-66
+576
+577        <receiver
+577-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+578            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+578-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+579            android:directBootAware="false"
+579-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+580            android:enabled="true"
+580-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+581            android:exported="true"
+581-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+582            android:permission="android.permission.DUMP" >
+582-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+583            <intent-filter>
+583-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+584                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+584-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+584-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+585            </intent-filter>
+586            <intent-filter>
+586-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+587                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+587-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+587-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+588            </intent-filter>
+589            <intent-filter>
+589-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+590                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+590-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+590-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+591            </intent-filter>
+592            <intent-filter>
+592-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+593                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+593-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+593-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/codespace/.gradle/caches/8.11.1/transforms/58318e98aeb1e3d3022e8285f137d5ba/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+594            </intent-filter>
+595        </receiver>
+596
+597        <service
+597-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/codespace/.gradle/caches/8.11.1/transforms/834694e00675c5954f7268fa31c93429/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+598            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+598-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/codespace/.gradle/caches/8.11.1/transforms/834694e00675c5954f7268fa31c93429/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+599            android:exported="false" >
+599-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/codespace/.gradle/caches/8.11.1/transforms/834694e00675c5954f7268fa31c93429/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+600            <meta-data
+600-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/codespace/.gradle/caches/8.11.1/transforms/834694e00675c5954f7268fa31c93429/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+601                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+601-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/codespace/.gradle/caches/8.11.1/transforms/834694e00675c5954f7268fa31c93429/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+602                android:value="cct" />
+602-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/codespace/.gradle/caches/8.11.1/transforms/834694e00675c5954f7268fa31c93429/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+603        </service>
+604        <service
+604-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+605            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+605-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+606            android:exported="false"
+606-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+607            android:permission="android.permission.BIND_JOB_SERVICE" >
+607-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+608        </service>
+609
+610        <receiver
+610-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+611            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+611-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:33:13-132
+612            android:exported="false" />
+612-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/codespace/.gradle/caches/8.11.1/transforms/677c72f0c54865287f4ddf553f21e338/transformed/transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+613    </application>
+614
+615</manifest>

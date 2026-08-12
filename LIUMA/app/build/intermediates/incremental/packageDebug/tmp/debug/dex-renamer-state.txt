@@ -1,0 +1,4 @@
+#Tue Aug 11 04:53:10 UTC 2026
+base.0=/workspaces/YATA/LIUMA/app/build/intermediates/dex/debug/minifyDebugWithR8/classes.dex
+path.0=classes.dex
+renamed.0=classes.dex
