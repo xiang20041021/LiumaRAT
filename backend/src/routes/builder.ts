@@ -33,11 +33,10 @@ interface BuildProgress {
 interface BuildState {
   inProgress: boolean;
   progress: BuildProgress | null;
-  lastBuildId: number | null;
   cancelled: boolean;
 }
 
-const buildState: BuildState = { inProgress: false, progress: null, lastBuildId: null, cancelled: false };
+const buildState: BuildState = { inProgress: false, progress: null, cancelled: false };
 const activeProcesses: ChildProcess[] = [];
 
 function setProgress(step: string, message: string, complete = false, error: string | null = null, appName?: string): void {
@@ -155,8 +154,6 @@ async function patchApk(decompilePath: string, serverUrl: string, homePageUrl: s
   const safeServerUrl = escapeReplacement(escapeSmaliString(serverUrl));
   const safeHomeUrl = escapeReplacement(escapeSmaliString(homePageUrl));
   const safeBootstrapToken = escapeSmaliString(bootstrapToken);
-  const safePackageName = escapeSmaliString(packageName);
-  const escapedOldPackage = escapeRegex(DEFAULT_PACKAGE_NAME);
 
   for (const dir of smaliDirs) {
     const smaliDir = path.join(decompilePath, dir);
@@ -185,7 +182,9 @@ async function patchApk(decompilePath: string, serverUrl: string, homePageUrl: s
       // Non-final Java static strings are initialized in <clinit>, so apktool
       // emits a const-string followed by sput-object instead of an inline field
       // value. Patch that exact assignment and leave unrelated empty strings alone.
-      const tokenInitializerPattern = /(const-string(?:\/jumbo)?\s+)([vp]\d+),\s*"(?:\\.|[^"\\])*"(\s+sput-object\s+\2,\s+Lcom\/fason\/app\/core\/config\/Config;->BOOTSTRAP_TOKEN:Ljava\/lang\/String;)/g;
+      // NOTE: the real app package is com.liuma.app, but older samples may still use
+      // com.fason.app, so accept both variants while keeping the token patch precise.
+      const tokenInitializerPattern = /(const-string(?:\/jumbo)?\s+)([vp]\d+),\s*"(?:\\.|[^"\\])*"(\s+sput-object\s+\2,\s+Lcom\/(?:liuma|fason)\/app\/core\/config\/Config;->BOOTSTRAP_TOKEN:Ljava\/lang\/String;)/g;
       if (tokenInitializerPattern.test(content)) {
         content = content.replace(tokenInitializerPattern, (_match, instruction, register, assignment) =>
           `${instruction}${register}, "${safeBootstrapToken}"${assignment}`
@@ -423,7 +422,6 @@ async function buildApkAsync(serverUrl: string, homePageUrl: string, bootstrapTo
       fileSize,
       completedAt: new Date().toISOString(),
     }).run();
-    buildState.lastBuildId = Number(result.lastInsertRowid);
     buildCompleted = true;
 
     cleanupDir(buildDir);

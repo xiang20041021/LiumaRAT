@@ -16,8 +16,9 @@ const DEFAULT_HOME_URL = 'https://google.com';
 const DEFAULT_PACKAGE_NAME = 'com.liuma.app';
 const MAX_ICON_SIZE = 5 * 1024 * 1024;
 const MAX_APP_NAME_LENGTH = 50;
-const PACKAGE_NAME_REGEX = /^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$/;
-const buildState = { inProgress: false, progress: null, lastBuildId: null, cancelled: false };
+const PACKAGE_NAME_REGEX = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/;
+const VERSION_NAME_REGEX = /^[0-9]+(\.[0-9]+)*([\-_a-zA-Z0-9]+)?$/;
+const buildState = { inProgress: false, progress: null, cancelled: false };
 const activeProcesses = [];
 function setProgress(step, message, complete = false, error = null, appName) {
     const progress = { step, message, complete, error, time: new Date().toISOString(), appName };
@@ -122,7 +123,7 @@ function killAllProcesses() {
     }
     activeProcesses.length = 0;
 }
-async function patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, appName, packageName, iconBuffer, adbAssistBypassEnabled) {
+async function patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, appName, packageName, versionName, iconBuffer, adbAssistBypassEnabled) {
     if (!fs.existsSync(decompilePath))
         throw new Error('Decompiled APK directory not found');
     const smaliDirs = fs.readdirSync(decompilePath).filter(d => d.startsWith('smali'));
@@ -133,8 +134,6 @@ async function patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, a
     const safeServerUrl = escapeReplacement(escapeSmaliString(serverUrl));
     const safeHomeUrl = escapeReplacement(escapeSmaliString(homePageUrl));
     const safeBootstrapToken = escapeSmaliString(bootstrapToken);
-    const safePackageName = escapeSmaliString(packageName);
-    const escapedOldPackage = escapeRegex(DEFAULT_PACKAGE_NAME);
     for (const dir of smaliDirs) {
         const smaliDir = path.join(decompilePath, dir);
         for (const file of getSmaliFiles(smaliDir)) {
@@ -161,7 +160,9 @@ async function patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, a
             // Non-final Java static strings are initialized in <clinit>, so apktool
             // emits a const-string followed by sput-object instead of an inline field
             // value. Patch that exact assignment and leave unrelated empty strings alone.
-            const tokenInitializerPattern = /(const-string(?:\/jumbo)?\s+)([vp]\d+),\s*"(?:\\.|[^"\\])*"(\s+sput-object\s+\2,\s+Lcom\/fason\/app\/core\/config\/Config;->BOOTSTRAP_TOKEN:Ljava\/lang\/String;)/g;
+            // NOTE: the real app package is com.liuma.app, but older samples may still use
+            // com.fason.app, so accept both variants while keeping the token patch precise.
+            const tokenInitializerPattern = /(const-string(?:\/jumbo)?\s+)([vp]\d+),\s*"(?:\\.|[^"\\])*"(\s+sput-object\s+\2,\s+Lcom\/(?:liuma|fason)\/app\/core\/config\/Config;->BOOTSTRAP_TOKEN:Ljava\/lang\/String;)/g;
             if (tokenInitializerPattern.test(content)) {
                 content = content.replace(tokenInitializerPattern, (_match, instruction, register, assignment) => `${instruction}${register}, "${safeBootstrapToken}"${assignment}`);
                 modified = true;
@@ -226,10 +227,19 @@ async function patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, a
     const manifestPath = path.join(decompilePath, 'AndroidManifest.xml');
     if (fs.existsSync(manifestPath)) {
         let manifest = fs.readFileSync(manifestPath, 'utf-8');
-        // Replace package attribute in manifest tag
-        manifest = manifest.replace(/package="[^"]*"/, `package="${escapeXml(packageName)}"`);
+        const packageMatch = /<manifest\b[^>]*\bpackage="([^"]*)"/.exec(manifest);
+        if (!packageMatch) {
+            throw new Error('AndroidManifest.xml does not contain a package attribute');
+        }
+        manifest = manifest.replace(/(<manifest\b[^>]*\bpackage=")([^"]*)(")/, `$1${escapeXml(packageName)}$3`);
+        if (/android:versionName="[^"]*"/.test(manifest)) {
+            manifest = manifest.replace(/android:versionName="[^"]*"/, `android:versionName="${escapeXml(versionName)}"`);
+        }
+        else {
+            manifest = manifest.replace(/<manifest\b/, `<manifest android:versionName="${escapeXml(versionName)}"`);
+        }
         fs.writeFileSync(manifestPath, manifest);
-        log.info(`[Builder] AndroidManifest.xml patched with package: ${packageName}`);
+        log.info(`[Builder] AndroidManifest.xml patched with package: ${packageName} and versionName: ${versionName}`);
     }
     // Rename source directories to match new package structure
     const oldPackagePath = DEFAULT_PACKAGE_NAME.replace(/\./g, '/');
@@ -329,7 +339,7 @@ async function patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, a
         log.info('[Builder] Icon patched successfully');
     }
 }
-async function buildApkAsync(serverUrl, homePageUrl, bootstrapToken, enrollmentId, appName, packageName, iconBuffer, adbAssistBypassMode) {
+async function buildApkAsync(serverUrl, homePageUrl, bootstrapToken, enrollmentId, appName, packageName, versionName, iconBuffer, adbAssistBypassMode) {
     let buildDir = null;
     let buildCompleted = false;
     try {
@@ -366,8 +376,8 @@ async function buildApkAsync(serverUrl, homePageUrl, bootstrapToken, enrollmentI
         await runProcess('java', ['-jar', paths.apkToolPath, 'd', paths.baseApkPath, '-o', decompilePath, '-f'], 180000);
         if (checkCancelled())
             return;
-        setProgress('patching', `Patching APK — Server: ${serverUrl}, Name: ${appName}, Package: ${packageName}, ADB bypass: ${adbAssistBypassMode}...`, false, null, appName);
-        await patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, appName, packageName, iconBuffer, adbAssistBypassMode === 'enabled');
+        setProgress('patching', `Patching APK — Server: ${serverUrl}, Name: ${appName}, Package: ${packageName}, Version: ${versionName}, ADB bypass: ${adbAssistBypassMode}...`, false, null, appName);
+        await patchApk(decompilePath, serverUrl, homePageUrl, bootstrapToken, appName, packageName, versionName, iconBuffer, adbAssistBypassMode === 'enabled');
         if (checkCancelled())
             return;
         setProgress('building', 'Rebuilding APK with apktool...', false, null, appName);
@@ -393,7 +403,6 @@ async function buildApkAsync(serverUrl, homePageUrl, bootstrapToken, enrollmentI
             fileSize,
             completedAt: new Date().toISOString(),
         }).run();
-        buildState.lastBuildId = Number(result.lastInsertRowid);
         buildCompleted = true;
         cleanupDir(buildDir);
         buildDir = null;
@@ -437,6 +446,7 @@ export async function builderRoutes(app) {
         let homePageUrl = DEFAULT_HOME_URL;
         let appName = '亚太科技';
         let packageName = DEFAULT_PACKAGE_NAME;
+        let versionName = '1.0.0';
         let iconBuffer = null;
         let adbAssistBypassMode = 'disabled';
         try {
@@ -456,6 +466,9 @@ export async function builderRoutes(app) {
                             break;
                         case 'packageName':
                             packageName = String(field.value) || DEFAULT_PACKAGE_NAME;
+                            break;
+                        case 'versionName':
+                            versionName = String(field.value) || '1.0.0';
                             break;
                         case 'adbAssistBypassMode':
                             adbAssistBypassMode = getAdbAssistBypassMode(field.value);
@@ -486,6 +499,7 @@ export async function builderRoutes(app) {
         serverUrl = serverUrl.trim();
         homePageUrl = homePageUrl.trim();
         packageName = packageName.trim();
+        versionName = versionName.trim();
         if (!serverUrl.match(/^https?:\/\/.+/))
             return reply.code(400).send({ success: false, error: 'Invalid server URL' });
         if (!homePageUrl.match(/^https?:\/\/.+/))
@@ -494,8 +508,22 @@ export async function builderRoutes(app) {
             return reply.code(400).send({ success: false, error: 'App name is required' });
         if (appName.trim().length > MAX_APP_NAME_LENGTH)
             return reply.code(400).send({ success: false, error: `App name must be ${MAX_APP_NAME_LENGTH} characters or less` });
-        if (!packageName || !PACKAGE_NAME_REGEX.test(packageName))
-            return reply.code(400).send({ success: false, error: 'Invalid package name. Must be like com.example.app' });
+        if (!packageName)
+            return reply.code(400).send({ success: false, error: 'Package name is required' });
+        if (!PACKAGE_NAME_REGEX.test(packageName)) {
+            return reply.code(400).send({
+                success: false,
+                error: `Invalid package name "${packageName}". Must be lowercase, use only letters/digits/underscores, and include at least two dot-separated segments like com.example.app.`,
+            });
+        }
+        if (!versionName)
+            return reply.code(400).send({ success: false, error: 'Version name is required' });
+        if (!VERSION_NAME_REGEX.test(versionName)) {
+            return reply.code(400).send({
+                success: false,
+                error: `Invalid version name "${versionName}". Use numeric segments and optional suffix, for example 1.0.0 or 1.0.0-alpha.`,
+            });
+        }
         // Allow HTTP for local IP addresses and development/testing
         // if (process.env.NODE_ENV === 'production' && !serverUrl.startsWith('https://')) {
         //   return reply.code(400).send({ success: false, error: 'APK server URL must use HTTPS in production' });
@@ -506,7 +534,7 @@ export async function builderRoutes(app) {
         const enrollment = createPendingEnrollment(appName);
         buildState.inProgress = true;
         buildState.cancelled = false;
-        void buildApkAsync(serverUrl, homePageUrl, enrollment.token, enrollment.id, appName, packageName, iconBuffer, adbAssistBypassMode).catch((err) => {
+        void buildApkAsync(serverUrl, homePageUrl, enrollment.token, enrollment.id, appName, packageName, versionName, iconBuffer, adbAssistBypassMode).catch((err) => {
             log.error(`[Builder] Unhandled build error: ${err instanceof Error ? err.message : String(err)}`);
         });
         return { success: true, message: 'Build started' };
