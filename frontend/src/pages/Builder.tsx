@@ -179,13 +179,21 @@ export default function BuilderPage() {
   };
 
   const downloadApk = async (retryCount = 0) => {
-    const MAX_RETRIES = 3;
+    const MAX_RETRIES = 5;
+    const RETRY_DELAY_MS = 800 + Math.random() * 1200; // 0.8-2s delay
+    
     setDownloading(true);
     setDownloadProgress(0);
     try {
       const res = await builderApi.downloadApk((e) => {
         if (e.total) setDownloadProgress(Math.round((e.loaded * 100) / e.total));
       });
+      
+      // Verify we got a valid blob
+      if (!res.data || res.data.size === 0) {
+        throw new Error('Download returned empty file');
+      }
+      
       const url = window.URL.createObjectURL(new Blob([res.data]));
       const link = document.createElement('a');
       link.href = url;
@@ -198,26 +206,32 @@ export default function BuilderPage() {
       const status = err?.response?.status;
       const responseData = err?.response?.data;
       let errorMsg = '下载 APK 失败，请稍后重试。';
+      let shouldRetry = false;
 
-      if (status === 404) {
-        errorMsg = '未找到已完成的 APK 构建。请先构建 APK。';
-      } else if (status === 410) {
-        errorMsg = 'APK 数据不完整或已过期。请重新构建 APK。';
-      } else if (status === 500) {
+      if (status === 404 || status === 410) {
+        // These errors might be transient if APK is still being saved
+        errorMsg = status === 404 
+          ? '文件还在准备中，请稍候...'
+          : 'APK 数据正在准备中，请稍候...';
+        shouldRetry = retryCount < MAX_RETRIES;
+      } else if (!status || status >= 500) {
         errorMsg = '服务器处理错误，请稍后重试。';
+        shouldRetry = retryCount < MAX_RETRIES;
       } else if (err?.code === 'ECONNABORTED') {
         errorMsg = '下载超时。请检查网络连接并重试。';
+        shouldRetry = retryCount < MAX_RETRIES;
       } else if (err?.message === 'Network Error') {
         errorMsg = '网络连接失败。请检查网络并重试。';
+        shouldRetry = retryCount < MAX_RETRIES;
       } else if (responseData?.error) {
         errorMsg = responseData.error;
+        // Don't retry on client errors (4xx) except 404/410
+        shouldRetry = false;
       }
 
-      // Auto-retry for transient errors (network errors, timeouts)
-      if (retryCount < MAX_RETRIES && (!status || status >= 500 || err?.code === 'ECONNABORTED' || err?.message === 'Network Error')) {
+      if (shouldRetry) {
         setError(`${errorMsg} (重试 ${retryCount + 1}/${MAX_RETRIES}...)`);
-        // Wait 1-2 seconds before retrying
-        await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000));
+        await new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS));
         return downloadApk(retryCount + 1);
       }
 

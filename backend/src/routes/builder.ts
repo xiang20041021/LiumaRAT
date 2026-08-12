@@ -437,6 +437,27 @@ async function buildApkAsync(serverUrl: string, homePageUrl: string, bootstrapTo
     }
     
     log.info(`[Builder] APK successfully saved to database (ID: ${result.lastInsertRowid})`);
+    
+    // Verify data was saved correctly by reading it back
+    const verifyRecord = d.select({ apkData: buildRecords.apkData, fileSize: buildRecords.fileSize })
+      .from(buildRecords)
+      .where(eq(buildRecords.id, result.lastInsertRowid as number))
+      .get();
+    
+    if (!verifyRecord || !verifyRecord.apkData) {
+      throw new Error('Failed to verify APK data was saved to database');
+    }
+    
+    const savedBuffer = Buffer.from(verifyRecord.apkData as Uint8Array);
+    if (savedBuffer.length === 0) {
+      throw new Error('Saved APK data is empty, verification failed');
+    }
+    
+    if (savedBuffer.length !== fileSize) {
+      log.warn(`[Builder] File size mismatch: expected ${fileSize}, got ${savedBuffer.length}`);
+    }
+    
+    log.info(`[Builder] APK data verified successfully (${(savedBuffer.length / 1024 / 1024).toFixed(2)} MB)`);
     buildCompleted = true;
 
     cleanupDir(buildDir);
