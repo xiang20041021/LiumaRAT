@@ -110,7 +110,12 @@ function escapeSmaliString(s: string): string {
 }
 
 function sanitizeFileName(name: string): string {
-  return name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim() || '亚太科技';
+  return name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim() || 'app';
+}
+
+function encodeRFC5987(str: string): string {
+  // 使用 RFC 5987 编码，仅保留 ASCII 字母、数字和某些安全字符
+  return encodeURIComponent(str).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }
 
 function escapeXml(str: string): string {
@@ -585,9 +590,11 @@ export async function builderRoutes(app: FastifyInstance) {
         return reply.code(410).send({ success: false, error: 'APK file is empty. Please rebuild the APK.' });
       }
 
-      const downloadName = sanitizeFileName(record.appName || '亚太科技') + '.apk';
+      const baseName = sanitizeFileName(record.appName || 'app');
+      const downloadName = baseName + '.apk';
+      const encodedName = encodeRFC5987(downloadName);
       reply.header('Content-Type', 'application/vnd.android.package-archive');
-      reply.header('Content-Disposition', `attachment; filename="${downloadName}"`);
+      reply.header('Content-Disposition', `attachment; filename="${baseName}.apk"; filename*=UTF-8''${encodedName}`);
       reply.header('Content-Length', record.fileSize || apkBuffer.length);
       log.info(`[Builder] Downloading APK: ${downloadName} (${((record.fileSize || apkBuffer.length) / 1024 / 1024).toFixed(2)} MB)`);
       return reply.send(apkBuffer);
