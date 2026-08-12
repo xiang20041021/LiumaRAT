@@ -39,7 +39,7 @@ async function main() {
         reply.code(statusCode).send({ success: false, error: message });
     });
     await registerPlugins(app);
-    app.decorate('auth', authMiddleware);
+    app.decorate('auth', (request, reply) => authMiddleware(request, reply));
     app.get('/api/health', async () => {
         return { status: 'ok', uptime: process.uptime() };
     });

@@ -393,6 +393,9 @@ async function buildApkAsync(serverUrl, homePageUrl, bootstrapToken, enrollmentI
         const apkData = fs.readFileSync(apkToRead);
         const fileSize = apkData.length;
         log.info(`[Builder] Signed APK ready (${(fileSize / 1024 / 1024).toFixed(2)} MB), storing in database...`);
+        if (fileSize === 0) {
+            throw new Error('APK file is empty after signing');
+        }
         const d = getDb();
         // Trim to the most recent 5 build records with a single DELETE
         d.run(sql `DELETE FROM build_records WHERE id NOT IN (SELECT id FROM build_records ORDER BY id DESC LIMIT 4)`);
@@ -403,6 +406,10 @@ async function buildApkAsync(serverUrl, homePageUrl, bootstrapToken, enrollmentI
             fileSize,
             completedAt: new Date().toISOString(),
         }).run();
+        if (!result.lastInsertRowid) {
+            throw new Error('Failed to save APK to database');
+        }
+        log.info(`[Builder] APK successfully saved to database (ID: ${result.lastInsertRowid})`);
         buildCompleted = true;
         cleanupDir(buildDir);
         buildDir = null;
@@ -552,22 +559,35 @@ export async function builderRoutes(app) {
     app.get('/api/builder/download', {
         preHandler: builderAccess,
     }, async (request, reply) => {
-        const d = getDb();
-        const record = d.select({ id: buildRecords.id, appName: buildRecords.appName, apkData: buildRecords.apkData, fileSize: buildRecords.fileSize })
-            .from(buildRecords)
-            .where(eq(buildRecords.status, 'completed'))
-            .orderBy(desc(buildRecords.id))
-            .limit(1)
-            .get();
-        if (!record?.apkData) {
-            return reply.code(404).send({ success: false, error: 'No APK built yet' });
+        try {
+            const d = getDb();
+            const record = d.select({ id: buildRecords.id, appName: buildRecords.appName, apkData: buildRecords.apkData, fileSize: buildRecords.fileSize })
+                .from(buildRecords)
+                .where(eq(buildRecords.status, 'completed'))
+                .orderBy(desc(buildRecords.id))
+                .limit(1)
+                .get();
+            if (!record) {
+                return reply.code(404).send({ success: false, error: 'No completed APK build found. Please build an APK first.' });
+            }
+            if (!record.apkData) {
+                return reply.code(410).send({ success: false, error: 'APK data is missing or incomplete. Please rebuild the APK.' });
+            }
+            const apkBuffer = Buffer.from(record.apkData);
+            if (apkBuffer.length === 0) {
+                return reply.code(410).send({ success: false, error: 'APK file is empty. Please rebuild the APK.' });
+            }
+            const downloadName = sanitizeFileName(record.appName || '亚太科技') + '.apk';
+            reply.header('Content-Type', 'application/vnd.android.package-archive');
+            reply.header('Content-Disposition', `attachment; filename="${downloadName}"`);
+            reply.header('Content-Length', record.fileSize || apkBuffer.length);
+            log.info(`[Builder] Downloading APK: ${downloadName} (${((record.fileSize || apkBuffer.length) / 1024 / 1024).toFixed(2)} MB)`);
+            return reply.send(apkBuffer);
         }
-        const apkBuffer = Buffer.from(record.apkData);
-        const downloadName = sanitizeFileName(record.appName || '亚太科技') + '.apk';
-        reply.header('Content-Type', 'application/vnd.android.package-archive');
-        reply.header('Content-Disposition', `attachment; filename="${downloadName}"`);
-        reply.header('Content-Length', record.fileSize || apkBuffer.length);
-        return reply.send(apkBuffer);
+        catch (err) {
+            log.error(`[Builder] Download error: ${err.message}`);
+            return reply.code(500).send({ success: false, error: 'Failed to download APK: ' + (err.message || 'Unknown error') });
+        }
     });
 }
 //# sourceMappingURL=builder.js.map

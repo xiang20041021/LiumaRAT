@@ -192,7 +192,9 @@ export async function deviceRoutes(app) {
                 if (user?.role === 'admin' || user?.permissions?.includes('device:screen') || user?.permissions?.includes('device:hvnc')) {
                     return;
                 }
-                return reply.code(403).send({ success: false, error: 'Insufficient permissions' });
+                const error = new Error('Insufficient permissions');
+                error.statusCode = 403;
+                throw error;
             }],
     }, async (request, reply) => {
         const { id } = request.params;

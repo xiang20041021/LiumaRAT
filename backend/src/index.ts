@@ -45,7 +45,7 @@ async function main() {
   });
 
   await registerPlugins(app);
-  app.decorate('auth', authMiddleware);
+  app.decorate('auth', (request: any, reply: any) => authMiddleware(request, reply));
 
   app.get('/api/health', async () => {
     return { status: 'ok', uptime: process.uptime() };

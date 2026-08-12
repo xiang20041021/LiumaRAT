@@ -214,7 +214,9 @@ export async function deviceRoutes(app: FastifyInstance) {
       if (user?.role === 'admin' || user?.permissions?.includes('device:screen') || user?.permissions?.includes('device:hvnc')) {
         return;
       }
-      return reply.code(403).send({ success: false, error: 'Insufficient permissions' });
+      const error = new Error('Insufficient permissions') as any;
+      error.statusCode = 403;
+      throw error;
     }],
   }, async (request, reply) => {
     const { id } = request.params as { id: string };

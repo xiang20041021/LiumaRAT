@@ -44,7 +44,9 @@ export async function settingsRoutes(app: FastifyInstance) {
     preHandler: [app.auth, async (request: any, reply: any) => {
       const user = request.user;
       if (user?.role !== 'admin') {
-        return reply.code(403).send({ success: false, error: 'Admin access required to view configuration' });
+        const error = new Error('Admin access required to view configuration') as any;
+        error.statusCode = 403;
+        throw error;
       }
     }],
   }, async () => {

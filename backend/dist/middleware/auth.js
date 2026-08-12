@@ -14,21 +14,25 @@ export async function authMiddleware(request, reply) {
     }
     // JWT from URL query is deliberately NOT accepted — it leaks tokens into logs & referrers.
     if (!token) {
-        reply.code(401).send({ success: false, error: 'Authentication required' });
-        return;
+        reply.clearCookie('token', { path: '/' });
+        const error = new Error('Authentication required');
+        error.statusCode = 401;
+        throw error;
     }
     try {
         const decoded = request.server.jwt.verify(token);
         const user = dbHelpers.getUserById(decoded.userId);
         if (!user) {
             reply.clearCookie('token', { path: '/' });
-            reply.code(401).send({ success: false, error: 'User not found' });
-            return;
+            const error = new Error('User not found');
+            error.statusCode = 401;
+            throw error;
         }
         if (!decoded.sessionId) {
             reply.clearCookie('token', { path: '/' });
-            reply.code(401).send({ success: false, error: 'Session expired. Please log in again.' });
-            return;
+            const error = new Error('Session expired. Please log in again.');
+            error.statusCode = 401;
+            throw error;
         }
         const d = getDb();
         const activeSession = d.select({ token: sessions.token }).from(sessions)
@@ -36,8 +40,9 @@ export async function authMiddleware(request, reply) {
             .get();
         if (!activeSession) {
             reply.clearCookie('token', { path: '/' });
-            reply.code(401).send({ success: false, error: 'Session expired. Please log in again.' });
-            return;
+            const error = new Error('Session expired. Please log in again.');
+            error.statusCode = 401;
+            throw error;
         }
         const permissions = resolvePermissions(user.role, user.permissions);
         request.user = {
@@ -48,21 +53,28 @@ export async function authMiddleware(request, reply) {
             permissions,
         };
     }
-    catch {
+    catch (err) {
         reply.clearCookie('token', { path: '/' });
-        reply.code(401).send({ success: false, error: 'Invalid token' });
+        if (err.statusCode) {
+            throw err;
+        }
+        const error = new Error('Invalid token');
+        error.statusCode = 401;
+        throw error;
     }
 }
 export function requirePermission(permission) {
     return async (request, reply) => {
         const user = request.user;
         if (!user) {
-            reply.code(401).send({ success: false, error: 'Authentication required' });
-            return;
+            const error = new Error('Authentication required');
+            error.statusCode = 401;
+            throw error;
         }
         if (!user.permissions || !user.permissions.includes(permission)) {
-            reply.code(403).send({ success: false, error: 'Insufficient permissions' });
-            return;
+            const error = new Error('Insufficient permissions');
+            error.statusCode = 403;
+            throw error;
         }
     };
 }

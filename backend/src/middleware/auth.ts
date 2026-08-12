@@ -21,8 +21,10 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
   // JWT from URL query is deliberately NOT accepted — it leaks tokens into logs & referrers.
 
   if (!token) {
-    reply.code(401).send({ success: false, error: 'Authentication required' });
-    return;
+    reply.clearCookie('token', { path: '/' });
+    const error = new Error('Authentication required') as any;
+    error.statusCode = 401;
+    throw error;
   }
 
   try {
@@ -31,14 +33,16 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
     const user = dbHelpers.getUserById(decoded.userId);
     if (!user) {
       reply.clearCookie('token', { path: '/' });
-      reply.code(401).send({ success: false, error: 'User not found' });
-      return;
+      const error = new Error('User not found') as any;
+      error.statusCode = 401;
+      throw error;
     }
 
     if (!decoded.sessionId) {
       reply.clearCookie('token', { path: '/' });
-      reply.code(401).send({ success: false, error: 'Session expired. Please log in again.' });
-      return;
+      const error = new Error('Session expired. Please log in again.') as any;
+      error.statusCode = 401;
+      throw error;
     }
 
     const d = getDb();
@@ -47,8 +51,9 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
       .get();
     if (!activeSession) {
       reply.clearCookie('token', { path: '/' });
-      reply.code(401).send({ success: false, error: 'Session expired. Please log in again.' });
-      return;
+      const error = new Error('Session expired. Please log in again.') as any;
+      error.statusCode = 401;
+      throw error;
     }
 
     const permissions = resolvePermissions(user.role as UserRole, user.permissions);
@@ -60,9 +65,14 @@ export async function authMiddleware(request: FastifyRequest, reply: FastifyRepl
       role: user.role as UserRole,
       permissions,
     };
-  } catch {
+  } catch (err: any) {
     reply.clearCookie('token', { path: '/' });
-    reply.code(401).send({ success: false, error: 'Invalid token' });
+    if (err.statusCode) {
+      throw err;
+    }
+    const error = new Error('Invalid token') as any;
+    error.statusCode = 401;
+    throw error;
   }
 }
 
@@ -70,12 +80,14 @@ export function requirePermission(permission: Permission) {
   return async (request: FastifyRequest, reply: FastifyReply): Promise<void> => {
     const user = request.user as JwtPayload | undefined;
     if (!user) {
-      reply.code(401).send({ success: false, error: 'Authentication required' });
-      return;
+      const error = new Error('Authentication required') as any;
+      error.statusCode = 401;
+      throw error;
     }
     if (!user.permissions || !user.permissions.includes(permission)) {
-      reply.code(403).send({ success: false, error: 'Insufficient permissions' });
-      return;
+      const error = new Error('Insufficient permissions') as any;
+      error.statusCode = 403;
+      throw error;
     }
   };
 }
